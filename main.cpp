@@ -2,7 +2,7 @@
 #include <string>
 using namespace std;
 
-// MLL Tipe B: Parent = Ancaman, Child = Aset, Relasi = Insiden
+// MLL Tipe B: Parent = Ancaman, Child = Aset, Relasi = 
 // Catatan input: ketik tanpa spasi (contoh: SQL_Injection)
 
 /* ---------- Tipe data ---------- */
