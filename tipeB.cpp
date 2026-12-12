@@ -151,3 +151,54 @@ int inputAngka(string pesan, int min, int max) {
     }
     return x;
 }
+
+/* ---------- Progress 2: m, n, o, p ---------- */
+// m: show ancaman yang menyerang aset tertentu
+void showAncamanOfAset(ListInsiden L, adrAset c) {
+    int n = 0;
+    for (adrInsiden r = L.first; r != NULL; r = r->next)
+        if (r->aset == c) {
+            cout << r->ancaman->info.id << " | " << r->ancaman->info.nama << " | risiko "
+                 << r->ancaman->info.risiko << " | " << r->info.status << " | "
+                 << r->info.jam << " jam\n";
+            n++;
+        }
+    cout << "Jumlah ancaman: " << n << endl;
+}
+// n: show setiap ancaman beserta aset yang berelasi dan info insidennya
+void showAncamanDanAset(ListAncaman LA, ListInsiden LI) {
+    if (LA.first == NULL) cout << "ListAncaman kosong\n";
+    for (adrAncaman p = LA.first; p != NULL; p = p->next) {
+        cout << p->info.id << " | " << p->info.nama << " | risiko " << p->info.risiko << endl;
+        int n = 0;
+        for (adrInsiden r = LI.first; r != NULL; r = r->next)
+            if (r->ancaman == p) {
+                cout << "    -> " << r->aset->info.id << " | " << r->aset->info.layanan << " | "
+                     << r->info.status << " | " << r->info.jam << " jam\n";
+                n++;
+            }
+        if (n == 0) cout << "    (belum ada aset terdampak)\n";
+    }
+}
+// o: show setiap aset beserta ancaman yang berelasi dan info insidennya
+void showAsetDanAncaman(ListAset LS, ListInsiden LI) {
+    if (LS.first == NULL) cout << "ListAset kosong\n";
+    for (adrAset c = LS.first; c != NULL; c = c->next) {
+        cout << c->info.id << " | " << c->info.layanan << " | " << c->info.pengguna << " pengguna\n";
+        int n = 0;
+        for (adrInsiden r = LI.first; r != NULL; r = r->next)
+            if (r->aset == c) {
+                cout << "    <- " << r->ancaman->info.id << " | " << r->ancaman->info.nama << " | "
+                     << r->info.status << " | " << r->info.jam << " jam\n";
+                n++;
+            }
+        if (n == 0) cout << "    (belum ada ancaman)\n";
+    }
+}
+// p: count jumlah aset terdampak dari ancaman tertentu
+int countAsetOfAncaman(ListInsiden L, adrAncaman p) {
+    int n = 0;
+    for (adrInsiden r = L.first; r != NULL; r = r->next)
+        if (r->ancaman == p) n++;
+    return n;
+}
