@@ -60,4 +60,10 @@ void showAllInsiden(ListInsiden L);
 // Input angka dengan batas
 int inputAngka(string pesan, int min, int max);
 
+// Progress 2: show (m, n, o) dan count (p)
+void showAncamanOfAset(ListInsiden L, adrAset c);
+void showAncamanDanAset(ListAncaman LA, ListInsiden LI);
+void showAsetDanAncaman(ListAset LS, ListInsiden LI);
+int countAsetOfAncaman(ListInsiden L, adrAncaman p);
+
 #endif
