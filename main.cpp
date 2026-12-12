@@ -19,8 +19,10 @@ int main() {
              << " 4. Hapus ancaman         5. Hapus aset         6. Hapus insiden\n"
              << " 7. Cari ancaman          8. Cari aset          9. Cari relasi\n"
              << "10. Tampil semua ancaman 11. Tampil semua aset 12. Tampil aset dari ancaman\n"
-             << "13. Tampil semua insiden 14. Isi data contoh    0. Keluar\n";
-        pilih = inputAngka("Pilih: ", 0, 14);
+             << "13. Tampil semua insiden 14. Isi data contoh    15. Ancaman dari aset (m)\n"
+             << "16. Ancaman + Aset (n)   17. Aset + Ancaman (o) 18. Hitung Aset Ancaman\n"
+             << " 0. Keluar\n";
+        pilih = inputAngka("Pilih: ", 0, 18);
 
         if (pilih == 1) {
             cout << "ID ancaman: "; cin >> a.id;
@@ -90,6 +92,18 @@ int main() {
             else showAsetOfAncaman(LI, p);
         } else if (pilih == 13) {
             showAllInsiden(LI);
+                } else if (pilih == 15) {
+            cout << "ID aset: "; cin >> ids; c = findAset(LS, ids);
+            if (c == NULL) cout << "Aset tidak ditemukan\n";
+            else showAncamanOfAset(LI, c);
+        } else if (pilih == 16) {
+            showAncamanDanAset(LA, LI);
+        } else if (pilih == 17) {
+            showAsetDanAncaman(LS, LI);
+        } else if (pilih == 18) {
+            cout << "ID ancaman: "; cin >> ida; p = findAncaman(LA, ida);
+            if (p == NULL) cout << "Ancaman tidak ditemukan\n";
+            else cout << "Jumlah aset terdampak: " << countAsetOfAncaman(LI, p) << endl;
         } else if (pilih == 14) {
             if (LA.first != NULL || LS.first != NULL) cout << "Kosongkan data dulu (hanya untuk list kosong)\n";
             else {
